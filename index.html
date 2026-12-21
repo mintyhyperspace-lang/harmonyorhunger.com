@@ -43,11 +43,12 @@ nav ul a:hover{color:var(--gold)}
 .soon::after{content:"placeholder";position:absolute;top:-9px;right:-8px;background:var(--ember);color:#fff;font:600 10px/1 "Source Sans 3",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:3px 5px}
 
 /* hero */
-header.hero{position:relative;aspect-ratio:1920/950;min-height:600px;max-height:100vh;width:100%;display:flex;align-items:flex-end;background:#000 url(hero.jpg?v=2) right top/cover no-repeat}
-header.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#10140f00 80%,var(--night) 100%),radial-gradient(ellipse 62% 70% at 12% 88%,#0b0e0bf0 0%,#0b0e0bb0 45%,#0b0e0b00 100%)}
-.hero .wrap{position:relative;z-index:2;padding-bottom:48px;width:100%}
-.hero h1{font-size:clamp(28px,3.6vw,48px);max-width:13em;line-height:1.12;text-shadow:0 2px 18px #000}
-.hero p{max-width:30em;font-size:18px;color:#f3ecd9;text-shadow:0 1px 10px #000;margin:14px 0 24px}
+header.hero{position:relative;aspect-ratio:16/9;min-height:600px;max-height:100vh;width:100%;display:flex;align-items:flex-end;background:#000 url(hero.jpg?v=3) center 8%/cover no-repeat}
+header.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#10140f00 80%,var(--night) 100%),radial-gradient(ellipse 44% 62% at 94% 84%,#0b0e0bf0 0%,#0b0e0bb8 45%,#0b0e0b00 100%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:48px;width:100%;display:flex;justify-content:flex-end;max-width:1560px}
+.hero .pitch{max-width:430px}
+.hero h1{font-size:clamp(26px,2.5vw,38px);max-width:13em;line-height:1.12;text-shadow:0 2px 18px #000}
+.hero p{max-width:30em;font-size:17px;color:#f3ecd9;text-shadow:0 1px 10px #000;margin:14px 0 24px}
 .cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .when{margin-top:18px;font-size:15px;color:var(--gold)}
 
@@ -124,6 +125,12 @@ footer li{margin:5px 0}
 footer a{color:var(--dim)} footer a:hover{color:var(--gold)}
 .studio{font-size:22px;color:var(--gold)}
 
+@media (max-width:1180px){
+ header.hero{aspect-ratio:auto;min-height:0;max-height:none;display:block;padding-top:49vw;background:var(--night) url(hero.jpg?v=3) center top/100% auto no-repeat}
+ .hero .wrap{display:block}
+ .hero .pitch{max-width:34em}
+ header.hero::after{background:linear-gradient(180deg,#10140f00 40vw,var(--night) 56vw)}
+}
 @media (max-width:860px){
  nav ul{display:none}
  nav .brand{font-size:16px;letter-spacing:.08em}
@@ -137,8 +144,10 @@ footer a{color:var(--dim)} footer a:hover{color:var(--gold)}
  .grid{grid-template-columns:repeat(2,1fr)}
  .shots img+img{right:0}
  section{padding:64px 0}
- header.hero{aspect-ratio:auto;min-height:80vh;background-position:72% top}
- header.hero::after{background:linear-gradient(180deg,#10140f00 25%,#10140fd9 62%,var(--night) 100%)}
+ header.hero{aspect-ratio:auto;min-height:0;max-height:none;display:block;padding-top:46vh;background:var(--night) url(hero.jpg?v=3) 49% top/auto 58vh no-repeat}
+ .hero .wrap{display:block}
+ .hero .pitch{max-width:none}
+ header.hero::after{background:linear-gradient(180deg,#10140f00 34vh,var(--night) 57vh)}
 }
 </style>
 </head>
@@ -158,7 +167,7 @@ footer a{color:var(--dim)} footer a:hover{color:var(--gold)}
 </div></nav>
 
 <header class="hero" id="top">
-  <div class="wrap">
+  <div class="wrap"><div class="pitch">
     <h1>You wake on a beach with nothing. The world is already watching.</h1>
     <p>Harmony or Hunger is a third-person survival game set in a garden that remembers. Hunt, build, grow and climb. Everything you feed, kill or waste tips a scale you cannot see.</p>
     <div class="cta">
@@ -167,7 +176,7 @@ footer a{color:var(--dim)} footer a:hover{color:var(--gold)}
       <a class="btn ghost" href="#media">Watch the trailer</a>
     </div>
     <div class="when deco">Early Access planned to open February 1, 2027 &middot; Windows PC</div>
-  </div>
+  </div></div>
 </header>
 
 <div class="ticker" aria-hidden="true"><div class="deco">
