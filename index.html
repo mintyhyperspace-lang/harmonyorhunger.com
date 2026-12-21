@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harmony or Hunger | A survival game by Monopole Studios</title>
+<meta name="description" content="Wake on a beach with nothing. Hunt, build, grow, and climb the mountain. Every animal you feed or kill tips a scale you cannot see. Early Access planned for February 2027.">
+<meta property="og:title" content="Harmony or Hunger">
+<meta property="og:description" content="A survival game where the world keeps count of how you live in it.">
+<meta property="og:image" content="https://harmonyorhunger.com/share.jpg">
+<meta property="og:url" content="https://harmonyorhunger.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Marcellus&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#10140f;--pine:#18201a;--moss:#243026;--line:#3a4636;--bone:#efe6d0;--dim:#b3ab95;--gold:#e9c97d;--ember:#e06336;--leaf:#7fbf4d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--bone);font:17px/1.6 "Source Sans 3",system-ui,sans-serif}
+img{max-width:100%;display:block}
+a{color:var(--gold)}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0;text-wrap:balance}
+.deco{font-family:"Poiret One",Marcellus,serif;letter-spacing:.14em;text-transform:uppercase}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:20;background:linear-gradient(#0b0e0bf2,#0b0e0b99 60%,#0b0e0b00);transition:background .3s}
+nav.solid{background:#0b0e0bf2;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:26px;height:64px}
+nav .brand{font-size:20px;font-weight:700;color:var(--gold);text-shadow:0 1px 6px #000;text-decoration:none;white-space:nowrap}
+nav .brand b{color:var(--ember);font-weight:400}
+nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{color:var(--bone);text-decoration:none;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+nav ul a:hover{color:var(--gold)}
+.btn{display:inline-block;padding:12px 26px;border:1px solid var(--gold);color:var(--night);background:var(--gold);text-decoration:none;font-family:Marcellus,serif;letter-spacing:.08em;text-transform:uppercase;font-size:15px;cursor:pointer}
+.btn:hover{background:#f5dc9f}
+.btn.ghost{background:#10140fb3;color:var(--gold)}
+.btn.ghost:hover{background:#243026}
+.btn.small{padding:8px 16px;font-size:13px}
+.soon{position:relative}
+.soon::after{content:"placeholder";position:absolute;top:-9px;right:-8px;background:var(--ember);color:#fff;font:600 10px/1 "Source Sans 3",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:3px 5px}
+
+/* hero */
+header.hero{position:relative;aspect-ratio:1920/950;min-height:600px;max-height:100vh;width:100%;display:flex;align-items:flex-end;background:#000 url(hero.jpg) right top/cover no-repeat}
+header.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#10140f00 80%,var(--night) 100%),radial-gradient(ellipse 62% 70% at 12% 88%,#0b0e0bf0 0%,#0b0e0bb0 45%,#0b0e0b00 100%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:48px;width:100%}
+.hero h1{font-size:clamp(28px,3.6vw,48px);max-width:13em;line-height:1.12;text-shadow:0 2px 18px #000}
+.hero p{max-width:30em;font-size:18px;color:#f3ecd9;text-shadow:0 1px 10px #000;margin:14px 0 24px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.when{margin-top:18px;font-size:15px;color:var(--gold)}
+
+/* ticker */
+.ticker{border-block:1px solid var(--line);background:var(--pine);overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-block;padding:14px 0;animation:roll 38s linear infinite}
+.ticker span{margin:0 26px;color:var(--gold);font-size:17px}
+.ticker span:nth-child(even){color:var(--ember)}
+@keyframes roll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker div{animation:none}html{scroll-behavior:auto}}
+
+/* sections */
+section{padding:88px 0}
+.eyebrow{color:#f0764a;font-size:15px;font-weight:700;margin-bottom:8px}
+h2{font-size:clamp(28px,3.4vw,42px);line-height:1.15}
+.lede{color:var(--dim);max-width:40em;margin:14px 0 0}
+.feature{display:grid;grid-template-columns:1fr 1.15fr;gap:52px;align-items:center}
+.feature+.feature{margin-top:96px}
+.feature.flip .shots{order:-1}
+.feature p{color:#d9d1bb;margin:16px 0 0}
+.feature ul{margin:16px 0 0;padding-left:20px;color:var(--dim)}
+.feature li{margin:4px 0}
+.shots{position:relative}
+.shots img{width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);box-shadow:0 18px 50px #0009}
+.shots img+img{position:absolute;width:46%;right:-18px;bottom:-34px;border:3px solid var(--night)}
+.band{background:var(--pine);border-block:1px solid var(--line)}
+
+/* scale */
+.scale{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:40px;border:1px solid var(--line)}
+.scale>div{padding:30px 32px}
+.scale .h{background:linear-gradient(135deg,#27361f,#18201a)}
+.scale .u{background:linear-gradient(225deg,#3b1d12,#18201a);border-left:1px solid var(--line)}
+.scale h3{font-size:26px}
+.scale .h h3{color:var(--leaf)} .scale .u h3{color:var(--ember)}
+.scale ul{margin:12px 0 0;padding-left:20px;color:#d9d1bb}
+
+/* news */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
+.card{background:var(--moss);border:1px solid var(--line);padding:24px}
+.card time{color:var(--ember);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.card h3{font-size:21px;margin:8px 0}
+.card p{color:var(--dim);margin:0;font-size:16px}
+.ph{border-style:dashed;opacity:.8}
+
+/* media */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:36px}
+.grid button{padding:0;border:1px solid var(--line);background:none;cursor:zoom-in}
+.grid img{aspect-ratio:16/9;object-fit:cover;width:100%;transition:transform .25s,filter .25s;filter:saturate(.92)}
+.grid button:hover img,.grid button:focus-visible img{transform:scale(1.03);filter:none}
+.trailer{margin-top:36px;aspect-ratio:16/9;max-width:860px;border:1px dashed var(--gold);display:grid;place-items:center;text-align:center;background:#000 url(cabin_a.jpg) center/cover;position:relative}
+.trailer::before{content:"";position:absolute;inset:0;background:#10140fb8}
+.trailer div{position:relative;padding:20px}
+.trailer .deco{font-size:24px;color:var(--gold)}
+#box{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:50;cursor:zoom-out;padding:20px}
+#box.on{display:grid}
+#box img{max-height:92vh;border:1px solid var(--line)}
+
+/* join */
+.join{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.join>div{background:var(--moss);border:1px solid var(--line);padding:32px}
+.join h3{font-size:26px}
+.join p{color:var(--dim)}
+.social{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+form{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+input[type=email]{flex:1;min-width:200px;padding:12px 14px;background:var(--night);border:1px solid var(--line);color:var(--bone);font:inherit}
+input:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.note{font-size:13px;color:var(--dim);margin-top:10px}
+
+footer{border-top:1px solid var(--line);padding:44px 0 60px;color:var(--dim);font-size:15px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+footer h4{font-family:Marcellus,serif;font-weight:400;color:var(--bone);margin:0 0 10px;font-size:17px}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin:5px 0}
+footer a{color:var(--dim)} footer a:hover{color:var(--gold)}
+.studio{font-size:22px;color:var(--gold)}
+
+@media (max-width:860px){
+ nav ul{display:none}
+ nav .brand{font-size:16px;letter-spacing:.08em}
+ nav .wrap{gap:12px;padding:0 16px}
+ nav .soon::after{right:0}
+ nav .btn{margin-left:auto}
+ .feature,.join,.scale,footer .wrap{grid-template-columns:1fr}
+ .feature.flip .shots{order:0}
+ .scale .u{border-left:0;border-top:1px solid var(--line)}
+ .cards{grid-template-columns:1fr}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .shots img+img{right:0}
+ section{padding:64px 0}
+ header.hero{aspect-ratio:auto;min-height:80vh;background-position:72% top}
+ header.hero::after{background:linear-gradient(180deg,#10140f00 25%,#10140fd9 62%,var(--night) 100%)}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap">
+  <a class="brand deco" href="#top">Harmony <b>or</b> Hunger</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#scale">The Scale</a></li>
+    <li><a href="#news">News</a></li>
+    <li><a href="#media">Media</a></li>
+    <li><a href="#join">Community</a></li>
+  </ul>
+  <!-- PLACEHOLDER: replace href with the Steam store page -->
+  <a class="btn small soon" href="#join" data-ph="steam">Wishlist</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>You wake on a beach with nothing. The world is already watching.</h1>
+    <p>Harmony or Hunger is a third-person survival game set in a garden that remembers. Hunt, build, grow and climb. Everything you feed, kill or waste tips a scale you cannot see.</p>
+    <div class="cta">
+      <!-- PLACEHOLDER: Steam store link -->
+      <a class="btn soon" href="#join" data-ph="steam">Wishlist on Steam</a>
+      <a class="btn ghost" href="#media">Watch the trailer</a>
+    </div>
+    <div class="when deco">Early Access planned to open February 1, 2027 &middot; Windows PC</div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="deco">
+  <span>Survive</span><span>Hunt</span><span>Befriend</span><span>Build</span><span>Grow</span><span>Climb</span>
+  <span>Survive</span><span>Hunt</span><span>Befriend</span><span>Build</span><span>Grow</span><span>Climb</span>
+  <span>Survive</span><span>Hunt</span><span>Befriend</span><span>Build</span><span>Grow</span><span>Climb</span>
+  <span>Survive</span><span>Hunt</span><span>Befriend</span><span>Build</span><span>Grow</span><span>Climb</span>
+</div></div>
+
+<section id="about"><div class="wrap">
+
+  <div class="feature">
+    <div>
+      <div class="eyebrow deco">Survive</div>
+      <h2>Food is your strength. An empty belly is weak.</h2>
+      <p>There are no levels here. What you have eaten decides how much health and breath you carry into a fight. Keep one food for health, one for stamina and one of your choosing, and eat before the wolves find you.</p>
+      <ul>
+        <li>Skills grow by doing: swing a spear and you get better with spears</li>
+        <li>Food spoils, so plan your days</li>
+        <li>Fall, and your gear waits under a gravestone with a green flame</li>
+      </ul>
+    </div>
+    <div class="shots"><img src="cabin_a.jpg" alt="A lone figure beside a campfire outside a small cabin at night" loading="lazy"></div>
+  </div>
+
+  <div class="feature flip">
+    <div>
+      <div class="eyebrow deco">Hunt or befriend</div>
+      <h2>Every animal is a choice.</h2>
+      <p>Deer, boar, wolves and bears share the island with you. Wolves hunt in packs and come at your flanks. Bears do not give up easily. You can take what you need from them, or you can feed them and walk on. A fed animal carries a green mark so you know it as a friend.</p>
+      <ul>
+        <li>Each weapon has a job: the sword parries, the axe breaks a guard, the spear punishes a charge</li>
+        <li>A clean dodge leaves an animal open</li>
+      </ul>
+    </div>
+    <div class="shots"><img src="hunt_c.jpg" alt="Three hunters with spears around a great brown bear" loading="lazy"></div>
+  </div>
+
+  <div class="feature">
+    <div>
+      <div class="eyebrow deco">Build and grow</div>
+      <h2>Make a home worth coming back to.</h2>
+      <p>Raise a cabin, light a fire, and put seeds in the ground. A cook pot turns what you gather into meals that last. What you leave to rot is counted too.</p>
+      <ul>
+        <li>Cabins, furniture and farm plots</li>
+        <li>Recipes earned from the people you meet</li>
+        <li>Improve the gear you already own</li>
+      </ul>
+    </div>
+    <div class="shots">
+      <img src="homeout_a.jpg" alt="A timber cabin on a sandy shore among birch trees" loading="lazy">
+      <img src="farm_a.jpg" alt="A settler tending three farm plots" loading="lazy">
+    </div>
+  </div>
+
+  <div class="feature flip">
+    <div>
+      <div class="eyebrow deco">Climb</div>
+      <h2>Three guardians hold the mountain.</h2>
+      <p>Enkidu keeps the forest. Lupus Rex, king of wolves, waits on his altar. Aquila rules from the throne below the peak. Each one is harder than the last, and not every fight has to end in a death.</p>
+      <ul>
+        <li>Bosses with their own attacks and their own tells</li>
+        <li>An optional story for those who want to know why they woke here</li>
+      </ul>
+    </div>
+    <div class="shots">
+      <img src="salute_a.jpg" alt="Lupus Rex on a stone altar in the snow" loading="lazy">
+      <img src="selfie_enkidu_a.jpg" alt="The player standing beside the horned giant Enkidu" loading="lazy">
+    </div>
+  </div>
+
+</div></section>
+
+<section id="scale" class="band"><div class="wrap">
+  <div class="eyebrow deco">The scale</div>
+  <h2>Harmony, or hunger?</h2>
+  <p class="lede">The game never shows you a number. It simply keeps count, and the world answers. Strangers who visit your fire will tell you what they have noticed.</p>
+  <div class="scale">
+    <div class="h"><h3>Harmony</h3><ul>
+      <li>Feed the animals you could have killed</li>
+      <li>Use what you take</li>
+      <li>Leave the shore as you found it</li>
+      <li>Eat well, and waste nothing</li>
+    </ul></div>
+    <div class="u"><h3>Hunger</h3><ul>
+      <li>Kill more than you can eat</li>
+      <li>Leave a carcass to rot</li>
+      <li>Let good food spoil</li>
+      <li>Scatter what you no longer want</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="news"><div class="wrap">
+  <div class="eyebrow deco">Latest news</div>
+  <h2>From the workbench</h2>
+  <div class="cards">
+    <article class="card">
+      <time datetime="2026-12-21">December 21, 2026</time>
+      <h3>A new way to grow stronger</h3>
+      <p>Levels are gone. Food, practice and gear now decide how strong you are, and the three mountain guardians have been set in order.</p>
+    </article>
+    <!-- PLACEHOLDER news cards: replace with real posts -->
+    <article class="card ph"><time>Date to come</time><h3>Placeholder: Steam page announcement</h3><p>Goes here once the store page is live.</p></article>
+    <article class="card ph"><time>Date to come</time><h3>Placeholder: Early Access roadmap</h3><p>What ships on day one and what follows.</p></article>
+  </div>
+</div></section>
+
+<section id="media" class="band"><div class="wrap">
+  <div class="eyebrow deco">Official media</div>
+  <h2>See the island</h2>
+  <!-- PLACEHOLDER: swap this block for a video embed once the trailer audio is cleared -->
+  <div class="trailer"><div><div class="deco">Trailer coming soon</div><p class="note">Placeholder. The trailer will sit here.</p></div></div>
+  <div class="grid">
+    <button><img src="adamcamp_a.jpg" alt="A violet tree inside a ring of standing stones on a snowy peak" loading="lazy"></button>
+    <button><img src="hunt_a.jpg" alt="Hunters closing on a bear in a meadow" loading="lazy"></button>
+    <button><img src="selfie_lupus_a.jpg" alt="The player beside Lupus Rex in the snow" loading="lazy"></button>
+    <button><img src="home_a.jpg" alt="Inside a furnished cabin, seen from above" loading="lazy"></button>
+    <button><img src="enkidu_a.jpg" alt="Enkidu standing among pines with a spear" loading="lazy"></button>
+    <button><img src="selfie_aquila_a.jpg" alt="The player beside Aquila on his roost" loading="lazy"></button>
+    <button><img src="farm_a.jpg" alt="Farm plots beside a campfire" loading="lazy"></button>
+    <button><img src="cabin_a.jpg" alt="Cabin and campfire at night" loading="lazy"></button>
+  </div>
+</div></section>
+
+<section id="join"><div class="wrap">
+  <div class="eyebrow deco">Community</div>
+  <h2>Come sit by the fire</h2>
+  <div class="join" style="margin-top:36px">
+    <div>
+      <h3>Follow the game</h3>
+      <p>Wishlist it, join the conversation, or write to us. Playtest notes are read by the people making the game.</p>
+      <div class="social">
+        <!-- PLACEHOLDERS: Steam and Discord links -->
+        <a class="btn small soon" href="#join" data-ph="steam">Steam</a>
+        <a class="btn small ghost soon" href="#join" data-ph="discord">Discord</a>
+        <a class="btn small ghost" href="mailto:mintyhyperspace@gmail.com?subject=Harmony%20or%20Hunger%20feedback">Send feedback</a>
+      </div>
+    </div>
+    <div>
+      <h3>Hear when Early Access opens</h3>
+      <p>One note when the doors open. Nothing else.</p>
+      <!-- PLACEHOLDER: no mailing list service is connected yet. This opens the visitor's own email app. -->
+      <form id="nl">
+        <input type="email" required placeholder="you@example.com" aria-label="Your email address">
+        <button class="btn" type="submit">Notify me</button>
+      </form>
+      <div class="note">This opens your email app with a ready message. A proper sign-up list is on the way.</div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div>
+    <div class="studio deco">Monopole Studios</div>
+    <p>&copy; 2026 Monopole Studios. Harmony or Hunger is in development. Everything shown here may change.</p>
+  </div>
+  <div><h4>Site</h4><ul>
+    <li><a href="#about">About</a></li><li><a href="#scale">The Scale</a></li><li><a href="#news">News</a></li><li><a href="#media">Media</a></li>
+  </ul></div>
+  <div><h4>Contact</h4><ul>
+    <li><a href="mailto:mintyhyperspace@gmail.com">mintyhyperspace@gmail.com</a></li>
+    <li><span title="placeholder">Press kit (placeholder)</span></li>
+    <li><span title="placeholder">Privacy policy (placeholder)</span></li>
+  </ul></div>
+</div></footer>
+
+<div id="box" role="dialog" aria-label="Screenshot"><img alt=""></div>
+
+<script>
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>80),{passive:true});
+const box=document.getElementById('box'),big=box.querySelector('img');
+document.querySelectorAll('.grid button').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img');big.src=i.src;big.alt=i.alt;box.classList.add('on')}));
+box.addEventListener('click',()=>box.classList.remove('on'));
+addEventListener('keydown',e=>{if(e.key==='Escape')box.classList.remove('on')});
+document.getElementById('nl').addEventListener('submit',e=>{e.preventDefault();
+  location.href='mailto:mintyhyperspace@gmail.com?subject='+encodeURIComponent('Tell me when Harmony or Hunger opens')+'&body='+encodeURIComponent('Please let me know when Early Access opens.')});
+</script>
+</body>
+</html>
